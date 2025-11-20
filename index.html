@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gantt PROELECTRICA Detallado</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #2d3748;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+        
+        .subtitle {
+            color: #718096;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .team-info {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .team-member {
+            display: inline-block;
+            margin-right: 20px;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+        
+        .member-name {
+            font-weight: bold;
+            color: #2d3748;
+        }
+        
+        .member-obj {
+            color: #667eea;
+            font-size: 11px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 11px;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 10px 6px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        th:first-child {
+            text-align: left;
+            padding-left: 12px;
+        }
+        
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        td:first-child {
+            text-align: left;
+            padding-left: 12px;
+        }
+        
+        .task-cell {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        
+        .task-detail {
+            font-size: 10px;
+            color: #718096;
+            margin-top: 2px;
+            font-weight: normal;
+        }
+        
+        .bar {
+            height: 28px;
+            border-radius: 5px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: bold;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .bar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+        
+        .maria { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .sofia { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .mateo { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .todos { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .inv-punt { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        
+        .section-header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            font-weight: bold;
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+        
+        .section-header.proyecto2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .subsection-header {
+            background: #f7fafc;
+            color: #2d3748;
+            font-weight: bold;
+            padding: 8px 12px;
+            font-size: 11px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .milestone {
+            font-size: 20px;
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .legend-box {
+            width: 25px;
+            height: 18px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .week-label {
+            font-size: 9px;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Diagrama de Gantt Detallado - Mejora de Eficiencia Energética PROELECTRICA</h1>
+        <p class="subtitle">Planta en Cartagena | Meta: +12% eficiencia energética | Agosto 2024 - Junio 2025</p>
+        
+        <div class="team-info">
+            <div class="team-member">
+                <span class="member-name">👤 María J. Diazgranados P.</span>
+                <div class="member-obj">Obj. 1, 4: Análisis + Diseño sostenible</div>
+            </div>
+            <div class="team-member">
+                <span class="member-name">👤 Sofía I. Morón Jaramillo</span>
+                <div class="member-obj">Obj. 2, 5: Calor residual + Comparación</div>
+            </div>
+            <div class="team-member">
+                <span class="member-name">👤 Mateo J. Roa Llerena</span>
+                <div class="member-obj">Obj. 3: Simulación Aspen Plus</div>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 320px;">Actividad / Tarea</th>
+                    <th>AGO<br>2024<br><span class="week-label">1-2</span></th>
+                    <th>SEP<br>2024<br><span class="week-label">3-6</span></th>
+                    <th>OCT<br>2024<br><span class="week-label">7-10</span></th>
+                    <th>NOV<br>2024<br><span class="week-label">11-14</span></th>
+                    <th>DIC<br>2024<br><span class="week-label">15-18</span></th>
+                    <th>ENE<br>2025<br><span class="week-label">19-22</span></th>
+                    <th>FEB<br>2025<br><span class="week-label">1-4</span></th>
+                    <th>MAR<br>2025<br><span class="week-label">5-8</span></th>
+                    <th>ABR<br>2025<br><span class="week-label">9-12</span></th>
+                    <th>MAY<br>2025<br><span class="week-label">13-16</span></th>
+                    <th>JUN<br>2025<br><span class="week-label">17-18</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- PROYECTO 1 -->
+                <tr>
+                    <td colspan="12" class="section-header">📊 PROYECTO 1 - Semestre 2024-2 (26 Agosto - 25 Noviembre)</td>
+                </tr>
+                
+                <!-- Fase inicial conjunta -->
+                <tr>
+                    <td colspan="12" class="subsection-header">🔍 Fase Inicial - Investigación y Planteamiento</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Revisión bibliográfica y recolección datos
+                        <div class="task-detail">Todos - Búsqueda de información técnica</div>
+                    </td>
+                    <td><div class="bar todos">1-2</div></td>
+                    <td><div class="bar todos">3</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Definición alcance y metodología
+                        <div class="task-detail">Todos - Planificación del proyecto</div>
+                    </td>
+                    <td><div class="bar todos">1-2</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                <!-- OBJ 1: María -->
+                <tr>
+                    <td colspan="12" class="subsection-header">📈 Objetivo 1: Análisis Desempeño Termodinámico (María)</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Recopilación datos históricos operacionales
+                        <div class="task-detail">Obtención datos de PROELECTRICA</div>
+                    </td>
+                    <td></td>
+                    <td><div class="bar maria">3-4</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Análisis balance energético actual
+                        <div class="task-detail">Cálculos termodinámicos del ciclo</div>
+                    </td>
+                    <td></td>
+                    <td><div class="bar maria">5-6</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Identificación pérdidas energéticas
+                        <div class="task-detail">Diagnóstico de ineficiencias</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar maria">7-8</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Evaluación parámetros operativos críticos
+                        <div class="task-detail">Temperatura, presión, flujos</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar maria">8-9</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                <!-- OBJ 2: Sofía -->
+                <tr>
+                    <td colspan="12" class="subsection-header">🔥 Objetivo 2: Sistemas Aprovechamiento Calor Residual (Sofía)</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Caracterización fuentes de calor residual
+                        <div class="task-detail">Mapeo de corrientes térmicas</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar sofia">9-10</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Análisis potencial recuperación térmica
+                        <div class="task-detail">Cálculo energía recuperable</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar sofia">10-11</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Evaluación tecnologías disponibles
+                        <div class="task-detail">Intercambiadores, economizadores, etc.</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar sofia">11-12</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                <!-- Documentación P1 -->
+                <tr>
+                    <td colspan="12" class="subsection-header">📝 Documentación Proyecto 1</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Marco teórico y antecedentes
+                        <div class="task-detail">Todos - Redacción continua</div>
+                    </td>
+                    <td colspan="3"><div class="bar todos">Semanas 1-12</div></td>
+                    <td><div class="bar todos"></div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Metodología y resultados preliminares
+                        <div class="task-detail">Todos - Documentación avances</div>
+                    </td>
+                    <td></td>
+                    <td colspan="2"><div class="bar todos">Semanas 6-12</div></td>
+                    <td><div class="bar todos"></div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Revisión y correcciones finales P1
+                        <div class="task-detail">Todos - Preparación entrega</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar inv-punt">12-13</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        <strong>⭐ ENTREGA PROYECTO 1</strong>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="milestone">🎯</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                <!-- VACACIONES -->
+                <tr>
+                    <td colspan="12" class="section-header" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🏖️ PERÍODO DE VACACIONES (Diciembre 2024 - Enero 2025) - Trabajo Continuo</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Diseño conceptual sistemas recuperación
+                        <div class="task-detail">Sofía - Propuesta inicial</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar sofia">14-15</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Dimensionamiento preliminar equipos
+                        <div class="task-detail">Sofía - Cálculos térmicos</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar sofia">16-17</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Configuración inicial Aspen Plus
+                        <div class="task-detail">Mateo - Preparación software</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">18-19</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Definición parámetros de simulación
+                        <div class="task-detail">Mateo - Setup del modelo</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">20-21</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                <!-- PROYECTO 2 -->
+                <tr>
+                    <td colspan="12" class="section-header proyecto2">🚀 PROYECTO 2 - Semestre 2025-1 (4 Febrero - 17 Junio)</td>
+                </tr>
+                
+                <!-- OBJ 3: Mateo -->
+                <tr>
+                    <td colspan="12" class="subsection-header">💻 Objetivo 3: Simulación Ciclo Combinado en Aspen Plus (Mateo)</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Modelado ciclo Rankine
+                        <div class="task-detail">Turbina de vapor y condensador</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">1-2</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Modelado ciclo Brayton
+                        <div class="task-detail">Turbina de gas y compresor</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">2-3</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Integración ciclos y HRSG
+                        <div class="task-detail">Heat Recovery Steam Generator</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">3-4</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Simulación escenarios operativos
+                        <div class="task-detail">Condiciones variables de carga</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">4-5</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Validación modelo con datos reales
+                        <div class="task-detail">Comparación con operación actual</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">6-7</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Optimización parámetros del ciclo
+                        <div class="task-detail">Ajustes para máxima eficiencia</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar mateo">7-8</div></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                
+                <!-- OBJ 4: María -->
+                <tr>
+                    <td colspan="12" class="subsection-header">🌱 Objetivo 4: Diseño Alternativo Sostenible (María)</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Propuesta configuración mejorada
+                        <div class="task-detail">Integración sistemas recuperación</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar maria">9-10</div></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Selección equipos y tecnologías
+                        <div class="task-detail">Criterios técnico-económicos</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar maria">10-11</div></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Layout preliminar de planta
+                        <div class="task-detail">Distribución espacial componentes</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar maria">11-12</div></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Evaluación impacto ambiental
+                        <div class="task-detail">Emisiones, agua, residuos</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar maria">12-13</div></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Análisis sostenibilidad y ecoeficiencia
+                        <div class="task-detail">Todos - Criterios ambientales</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar maria">13-14</div></td>
+                    <td></td>
+                </tr>
+                
+                <!-- OBJ 5: Sofía -->
+                <tr>
+                    <td colspan="12" class="subsection-header">📊 Objetivo 5: Comparación y Análisis de Eficiencia (Sofía)</td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Cálculo eficiencia térmica propuesta
+                        <div class="task-detail">Análisis exergético</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar sofia">14</div></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Comparación con ciclo actual
+                        <div class="task-detail">Benchmark de rendimiento</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><div class="bar sofia">14-15</div></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Verificación mejora del 12%
+                        <div class="task-detail">Validación objetivo principal</div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td colspan="2"><div class="bar sofia">15-16</div></td>
+                </tr>
+                <tr>
+                    <td class="task-cell">
+                        Análisis económico preliminar
+                        <div class="task-detail">Viabilidad financiera</div>
+                    </td>
+                    <td></td>
+                    <td></t
